@@ -178,7 +178,7 @@ const Row = ({ label, value, bold = false, sm = false }) => (
 /* ================================================================== */
 /*  VIEW 1  –  Bank "Send Money"                                       */
 /* ================================================================== */
-const View1 = ({ sm, variation = 0 }) => {
+const View1 = ({ sm, variation = 0, data = {} }) => {
   const amounts = ['$16.36', '$25.00', '$42.50', '$100.00', '$8.99', '$55.00', '$77.25'];
   const refs = ['104600564168', '104600789234', '104600912456', '104601034567', '104601156789', '104601267890', '104601378901'];
   const balances = ['$621.76', '$1,204.50', '$340.00', '$2,885.10', '$512.33', '$945.60', '$3,100.00'];
@@ -190,7 +190,7 @@ const View1 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div className="w-3 h-3 rounded-full bg-green-500 mb-[2px]" />
-        <div style={{ fontSize: 5 }} className="font-bold">{amt}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amt}</div>
         <div style={{ fontSize: 3 }} className="text-gray-400">Sent</div>
       </div>
     );
@@ -203,14 +203,14 @@ const View1 = ({ sm, variation = 0 }) => {
       </div>
       <div className="flex-1 flex flex-col items-center justify-start pt-4 px-3">
         <CheckCircle size={36} />
-        <p className="font-bold mt-2" style={{ fontSize: 14 }}>{amt}</p>
+        <p className="font-bold mt-2" style={{ fontSize: 14 }}>{data.amount ? (data.currency || "") + data.amount : amt}</p>
         <p className="text-gray-400 mt-[2px]" style={{ fontSize: 8 }}>Transfer Successful</p>
         <div className="w-full mt-3 bg-gray-50 rounded-lg p-2">
-          <Row label="From" value={`Chequing ${balances[v]}`} />
+          <Row label="From" value={`Chequing ${data.fromAccountBalance ? (data.currency || "") + data.fromAccountBalance : balances[v]}`} />
           <Divider />
           <Row label="To" value="One-time contacts" />
           <Divider />
-          <Row label="Reference #" value={ref} />
+          <Row label="Reference #" value={data.refNo || ref} />
           <Divider />
           <Row label="Transfer Date" value={dates[variation % dates.length]} />
         </div>
@@ -223,7 +223,7 @@ const View1 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 2  –  Crypto Withdrawal                                       */
 /* ================================================================== */
-const View2 = ({ sm, variation = 0 }) => {
+const View2 = ({ sm, variation = 0, data = {} }) => {
   const coins = ['USDC', 'USDT', 'DAI', 'BUSD', 'TUSD', 'USDC', 'DAI'];
   const amts = ['1,651.5', '2,300.0', '985.25', '5,000.0', '750.0', '3,420.0', '1,100.5'];
   const cads = ['$2,150.81', '$2,990.00', '$1,280.83', '$6,500.00', '$975.00', '$4,446.00', '$1,430.65'];
@@ -232,7 +232,7 @@ const View2 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div className="w-3 h-3 rounded-full bg-yellow-400 mb-[2px]" />
-        <div style={{ fontSize: 4 }} className="font-bold">{amts[v]} {coins[v]}</div>
+        <div style={{ fontSize: 4 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]} {coins[v]}</div>
         <div style={{ fontSize: 3 }} className="text-yellow-500">Pending</div>
       </div>
     );
@@ -248,7 +248,7 @@ const View2 = ({ sm, variation = 0 }) => {
           <span className="px-2 py-[2px] bg-yellow-100 text-yellow-700 rounded-full font-medium" style={{ fontSize: 8 }}>⏳ Pending</span>
           <span className="text-gray-400" style={{ fontSize: 8 }}>Aug 1, 2023</span>
         </div>
-        <p className="font-bold" style={{ fontSize: 16 }}>{amts[v]} {coins[v]}</p>
+        <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]} {coins[v]}</p>
         <div className="bg-blue-50 rounded-lg p-2 mt-2 text-center">
           <p style={{ fontSize: 8 }} className="text-gray-500">Estimated Value</p>
           <p className="font-bold text-blue-700" style={{ fontSize: 13 }}>{cads[v]} CAD</p>
@@ -263,7 +263,7 @@ const View2 = ({ sm, variation = 0 }) => {
           <Divider />
           <Row label="Fee" value="15 USDT" />
           <Divider />
-          <Row label="Total" value={`${amts[v]} ${coins[v]}`} bold />
+          <Row label="Total" value={`${data.amount ? (data.currency || "") + data.amount : amts[v]} ${coins[v]}`} bold />
         </div>
       </div>
     </div>
@@ -273,7 +273,7 @@ const View2 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 3  –  Interac e-Transfer                                      */
 /* ================================================================== */
-const View3 = ({ sm, variation = 0 }) => {
+const View3 = ({ sm, variation = 0, data = {} }) => {
   const names = ['Imara Ismath', 'Alex Chen', 'Sara Miller', 'Jordan Lee', 'Priya Patel', 'Kevin Wu', 'Natasha Roy'];
   const amts = ['$16.36', '$50.00', '$125.00', '$33.75', '$200.00', '$88.00', '$14.50'];
   const accs = ['7988', '4521', '3347', '8812', '6633', '2290', '5511'];
@@ -283,7 +283,7 @@ const View3 = ({ sm, variation = 0 }) => {
     return (
       <div className="flex-1 flex flex-col">
         <div className="bg-gradient-to-b from-orange-500 to-yellow-500 flex-1 flex flex-col items-center justify-center">
-          <div style={{ fontSize: 5 }} className="text-white font-bold">{amts[v]}</div>
+          <div style={{ fontSize: 5 }} className="text-white font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
           <div style={{ fontSize: 3 }} className="text-white/70">e-Transfer</div>
         </div>
         <div className="bg-white h-2" />
@@ -294,8 +294,8 @@ const View3 = ({ sm, variation = 0 }) => {
     <div className="flex-1 flex flex-col">
       <div className="bg-gradient-to-b from-orange-500 to-yellow-500 pt-3 pb-4 flex flex-col items-center text-white">
         <EnvelopeIcon size={22} />
-        <p className="font-bold mt-1" style={{ fontSize: 18 }}>{amts[v]}</p>
-        <p className="font-medium" style={{ fontSize: 9 }}>{names[v]}</p>
+        <p className="font-bold mt-1" style={{ fontSize: 18 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
+        <p className="font-medium" style={{ fontSize: 9 }}>{data.to || names[v]}</p>
         <p className="opacity-70" style={{ fontSize: 7 }}>Interac e-Transfer®</p>
       </div>
       <div className="bg-white flex-1 px-3 pt-2 -mt-2 rounded-t-xl overflow-hidden">
@@ -304,7 +304,7 @@ const View3 = ({ sm, variation = 0 }) => {
         <Divider />
         <Row label="Deposited to" value={`Chequing (${accs[v]})`} />
         <Divider />
-        <Row label="Reference" value={refs[v]} />
+        <Row label="Reference" value={data.refNo || refs[v]} />
         <Divider />
         <div className="mt-2 bg-gray-50 rounded-lg p-2">
           <p className="text-gray-400" style={{ fontSize: 7 }}>Message</p>
@@ -318,7 +318,7 @@ const View3 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 4  –  Revolut style                                           */
 /* ================================================================== */
-const View4 = ({ sm, variation = 0 }) => {
+const View4 = ({ sm, variation = 0, data = {} }) => {
   const names = ['Aashir Ashfaq', 'Maria López', 'Tom Wright', 'Lina Sato', 'Omar Farouk', 'Julie Tremblay', 'Ravi Kumar'];
   const amts = ['-27€', '-45€', '-12€', '-130€', '-8€', '-92€', '-210€'];
   const initials = ['AA', 'ML', 'TW', 'LS', 'OF', 'JT', 'RK'];
@@ -329,7 +329,7 @@ const View4 = ({ sm, variation = 0 }) => {
         <div className="w-3 h-3 rounded-full bg-purple-500 mb-[2px] flex items-center justify-center" style={{ fontSize: 2 }}>
           <span className="text-white font-bold">{initials[v]}</span>
         </div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -343,8 +343,8 @@ const View4 = ({ sm, variation = 0 }) => {
         <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mb-2">
           <span className="text-purple-600 font-bold" style={{ fontSize: 12 }}>{initials[v]}</span>
         </div>
-        <p className="font-bold" style={{ fontSize: 20 }}>{amts[v]}</p>
-        <p className="text-purple-600 font-medium" style={{ fontSize: 10 }}>{names[v]}</p>
+        <p className="font-bold" style={{ fontSize: 20 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
+        <p className="text-purple-600 font-medium" style={{ fontSize: 10 }}>{data.to || names[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 8 }}>Moment Ago</p>
         <div className="flex gap-2 mt-3 w-full">
           {['Send again', 'Split bill', 'Schedule'].map((t) => (
@@ -407,7 +407,7 @@ const View6 = ({ sm, variation = 0, data = {} }) => {
   const to = data.to || 'TJhbJW6WhcAwfJnmQHVg2XVF7kNAKTEQS';
   const date = data.transferDate || '2023-08-02';
   const time = data.time || '15:17:44';
-  const dateTime = `${date} ${time}`;
+  const dateTime = `${data.transferDate || date} ${time}`;
 
   if (sm) {
     return (
@@ -578,7 +578,7 @@ const View7 = ({ sm, variation = 0, data = {} }) => {
             <div className="flex justify-between">
               <div>
                 <p className="text-[9px] text-gray-500 uppercase font-semibold">Transaction Date</p>
-                <p className="text-[10px] text-gray-800 mt-0.5">{date}</p>
+                <p className="text-[10px] text-gray-800 mt-0.5">{data.transferDate || date}</p>
               </div>
               <div className="text-right">
                 <p className="text-[9px] text-gray-500 uppercase font-semibold">Expiry Date</p>
@@ -634,7 +634,7 @@ const View8 = ({ sm, variation = 0, data = {} }) => {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <h2 className="text-xl text-gray-800 font-medium mb-1">Money Sent!</h2>
-          <p className="text-[10px] text-gray-500 mb-6">{date} at {time}</p>
+          <p className="text-[10px] text-gray-500 mb-6">{data.transferDate || date} at {time}</p>
           
           <p className="text-[10px] text-gray-600 leading-relaxed mb-4 text-left">
             Made a mistake? Cancel or edit an Interac e-Transfer in the <span className="font-bold">History tab</span> until it's accepted.
@@ -708,7 +708,7 @@ const View8 = ({ sm, variation = 0, data = {} }) => {
 };
 /*  VIEW 9  –  Apple Pay Receipt                                       */
 /* ================================================================== */
-const View9 = ({ sm, variation = 0 }) => {
+const View9 = ({ sm, variation = 0, data = {} }) => {
   const stores = ['Apple Store', 'Whole Foods', 'Starbucks', 'Target', "Trader Joe's", 'Costco', 'Walgreens'];
   const amts = ['$1,299.00', '$67.43', '$5.75', '$142.38', '$89.12', '$234.50', '$18.99'];
   const cards = ['Visa ••4821', 'Mastercard ••7733', 'Amex ••1002', 'Visa ••9156', 'Discover ••3344', 'Visa ••2288', 'Mastercard ••6655'];
@@ -717,7 +717,7 @@ const View9 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 5 }} className="font-bold">🍎</div>
-        <div style={{ fontSize: 4 }} className="font-semibold">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="font-semibold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -731,7 +731,7 @@ const View9 = ({ sm, variation = 0 }) => {
       <div className="flex-1 flex flex-col items-center pt-4 px-3 overflow-hidden">
         <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mb-2" style={{ fontSize: 16 }}>🏬</div>
         <p className="font-semibold" style={{ fontSize: 10 }}>{stores[v]}</p>
-        <p className="font-bold mt-1" style={{ fontSize: 20 }}>{amts[v]}</p>
+        <p className="font-bold mt-1" style={{ fontSize: 20 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 8 }}>Aug 1, 2023 at 2:34 PM</p>
         <div className="w-full mt-3 space-y-1">
           <Row label="Card" value={cards[v]} />
@@ -748,7 +748,7 @@ const View9 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 10 –  Cash App                                                */
 /* ================================================================== */
-const View10 = ({ sm, variation = 0 }) => {
+const View10 = ({ sm, variation = 0, data = {} }) => {
   const tags = ['$jasoncash', '$emilypay', '$mikemoney', '$lisasend', '$ryanquick', '$amandafast', '$joshflow'];
   const amts = ['$50.00', '$25.00', '$200.00', '$15.00', '$75.00', '$110.00', '$35.00'];
   const notes = ['Lunch 🍔', 'Concert tix 🎵', 'Utilities', 'Coffee ☕', 'Gas ⛽', 'Groceries 🛒', 'Parking 🅿️'];
@@ -756,7 +756,7 @@ const View10 = ({ sm, variation = 0 }) => {
   if (sm) {
     return (
       <div className="bg-green-500 flex-1 flex flex-col items-center justify-center p-1">
-        <div style={{ fontSize: 5 }} className="text-white font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="text-white font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
         <div style={{ fontSize: 3 }} className="text-white/70">Cash App</div>
       </div>
     );
@@ -769,7 +769,7 @@ const View10 = ({ sm, variation = 0 }) => {
         <span style={{ fontSize: 9 }}>•••</span>
       </div>
       <div className="flex-1 flex flex-col items-center pt-4 px-3 overflow-hidden">
-        <p className="font-bold" style={{ fontSize: 24 }}>{amts[v]}</p>
+        <p className="font-bold" style={{ fontSize: 24 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="opacity-80" style={{ fontSize: 9 }}>to {tags[v]}</p>
         <div className="bg-white/20 rounded-lg w-full p-2 mt-3">
           <div className="flex justify-between" style={{ fontSize: 8 }}>
@@ -797,7 +797,7 @@ const View10 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 11 –  Bank Statement Summary                                  */
 /* ================================================================== */
-const View11 = ({ sm, variation = 0 }) => {
+const View11 = ({ sm, variation = 0, data = {} }) => {
   const months = ['July 2023', 'June 2023', 'May 2023', 'April 2023', 'March 2023', 'Feb 2023', 'Jan 2023'];
   const opens = ['$4,521.30', '$3,890.15', '$5,112.60', '$2,750.00', '$6,234.88', '$3,120.00', '$7,800.50'];
   const closes = ['$3,890.15', '$4,521.30', '$3,890.15', '$5,112.60', '$2,750.00', '$6,234.88', '$3,120.00'];
@@ -857,7 +857,7 @@ const View11 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 12 –  Wire Transfer                                           */
 /* ================================================================== */
-const View12 = ({ sm, variation = 0 }) => {
+const View12 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['$25,000.00', '$10,500.00', '$50,000.00', '$7,250.00', '$15,000.00', '$32,800.00', '$4,100.00'];
   const swifts = ['BOFAUS3N', 'CHASUS33', 'WFBIUS6S', 'CITIUS33', 'HSBCUS33', 'DEUTDEFF', 'BNPAFRPP'];
   const beneficiaries = ['Global Trade Co.', 'Tech Solutions Inc.', 'Alpha Capital LLC', 'Pacific Holdings', 'Nordic Exports AB', 'EuroFinance GmbH', 'Atlas Corp'];
@@ -866,7 +866,7 @@ const View12 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-gray-400">WIRE</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -881,7 +881,7 @@ const View12 = ({ sm, variation = 0 }) => {
           <CheckCircle size={14} color="#22c55e" />
           <span className="text-green-600 font-semibold" style={{ fontSize: 9 }}>Completed</span>
         </div>
-        <p className="font-bold" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 7 }}>Aug 01, 2023 · International Wire</p>
         <div className="mt-2">
           <Row label="Beneficiary" value={beneficiaries[v]} bold />
@@ -904,7 +904,7 @@ const View12 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 13 –  Venmo Payment                                           */
 /* ================================================================== */
-const View13 = ({ sm, variation = 0 }) => {
+const View13 = ({ sm, variation = 0, data = {} }) => {
   const names = ['Jake Morrison', 'Lily Zhang', 'Noah Smith', 'Ava Wilson', 'Ethan Brown', 'Chloe Davis', 'Mason Lee'];
   const amts = ['$32.00', '$18.50', '$65.00', '$12.00', '$45.00', '$92.00', '$27.50'];
   const emojis = ['🍕', '🎬', '🏠', '☕', '🎉', '🎮', '🍣'];
@@ -914,7 +914,7 @@ const View13 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 7 }}>{emojis[v]}</div>
-        <div style={{ fontSize: 4 }} className="font-bold text-blue-500">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="font-bold text-blue-500">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -928,11 +928,11 @@ const View13 = ({ sm, variation = 0 }) => {
         <div className="flex items-start gap-2 mb-2">
           <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center" style={{ fontSize: 14 }}>{emojis[v]}</div>
           <div>
-            <p className="font-semibold" style={{ fontSize: 10 }}>You paid {names[v]}</p>
+            <p className="font-semibold" style={{ fontSize: 10 }}>You paid {data.to || names[v]}</p>
             <p className="text-gray-400" style={{ fontSize: 7 }}>Aug 1 · Public 🌐</p>
           </div>
         </div>
-        <p className="font-bold" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-600 my-1" style={{ fontSize: 9 }}>{emojis[v]} {notes[v]}</p>
         <div className="flex items-center gap-2 mt-1" style={{ fontSize: 8 }}>
           <span className="text-gray-400">❤️ 3</span>
@@ -950,7 +950,7 @@ const View13 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 14 –  Google Pay Receipt                                      */
 /* ================================================================== */
-const View14 = ({ sm, variation = 0 }) => {
+const View14 = ({ sm, variation = 0, data = {} }) => {
   const merchants = ['Dominos Pizza', 'Uber Rides', 'Netflix', 'Flipkart', 'Swiggy', 'Zomato', 'BookMyShow'];
   const amts = ['₹549.00', '₹234.50', '₹199.00', '₹12,499.00', '₹386.00', '₹890.00', '₹450.00'];
   const upis = ['dominos@hdfcbank', 'uber@axisbank', 'netflix@icici', 'flipkart@sbi', 'swiggy@paytm', 'zomato@yesbank', 'bms@kotak'];
@@ -963,7 +963,7 @@ const View14 = ({ sm, variation = 0 }) => {
             <div key={i} className={`w-[3px] h-[3px] rounded-full ${c}`} />
           ))}
         </div>
-        <div style={{ fontSize: 4 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -980,7 +980,7 @@ const View14 = ({ sm, variation = 0 }) => {
       </div>
       <div className="flex-1 px-3 pt-3 flex flex-col items-center overflow-hidden">
         <CheckCircle size={28} color="#1a73e8" />
-        <p className="font-bold mt-1" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold mt-1" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-500" style={{ fontSize: 8 }}>Paid to {merchants[v]}</p>
         <div className="w-full mt-3 bg-gray-50 rounded-lg p-2">
           <Row label="UPI ID" value={upis[v]} />
@@ -999,7 +999,7 @@ const View14 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 15 –  Stripe Invoice                                          */
 /* ================================================================== */
-const View15 = ({ sm, variation = 0 }) => {
+const View15 = ({ sm, variation = 0, data = {} }) => {
   const companies = ['Acme Corp', 'Widget Labs', 'CloudSync Inc', 'DataFlow.io', 'Pixel Works', 'ByteForge', 'NeuralOps'];
   const invoiceNos = ['INV-2023-0842', 'INV-2023-1056', 'INV-2023-0331', 'INV-2023-0729', 'INV-2023-1188', 'INV-2023-1300', 'INV-2023-0055'];
   const totals = ['$2,499.00', '$899.00', '$4,200.00', '$1,650.00', '$3,750.00', '$5,600.00', '$1,100.00'];
@@ -1008,7 +1008,7 @@ const View15 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-purple-600 font-bold">stripe</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{totals[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : totals[v]}</div>
       </div>
     );
   }
@@ -1034,7 +1034,7 @@ const View15 = ({ sm, variation = 0 }) => {
             <span>Add-on: API Access</span><span>$500.00</span>
           </div>
           <div className="px-2 py-1 flex justify-between border-t bg-gray-50 font-bold">
-            <span>Total</span><span>{totals[v]}</span>
+            <span>Total</span><span>{data.amount ? (data.currency || "") + data.amount : totals[v]}</span>
           </div>
         </div>
         <div className="mt-2">
@@ -1049,7 +1049,7 @@ const View15 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 16 –  Western Union                                           */
 /* ================================================================== */
-const View16 = ({ sm, variation = 0 }) => {
+const View16 = ({ sm, variation = 0, data = {} }) => {
   const mtcns = ['523-847-1902', '698-154-3027', '412-963-7851', '837-216-4098', '756-329-8140'];
   const senders = ['David Miller', 'Fatima Ahmed', 'Wei Huang', 'Rosa Garcia', 'Yusuf Ali'];
   const receivers = ['Ana Martinez', 'Tariq Hassan', 'Min-Jun Park', 'Pedro Santos', 'Aisha Bello'];
@@ -1059,7 +1059,7 @@ const View16 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-yellow-400 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 3 }} className="font-bold text-black">WESTERN UNION</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1074,7 +1074,7 @@ const View16 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <CheckCircle size={24} color="#eab308" />
-          <p className="font-bold mt-1" style={{ fontSize: 14 }}>{amts[v]}</p>
+          <p className="font-bold mt-1" style={{ fontSize: 14 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           <p className="text-gray-400" style={{ fontSize: 7 }}>Money Sent Successfully</p>
         </div>
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-2 mb-2">
@@ -1098,7 +1098,7 @@ const View16 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 17 –  Bitcoin Transaction                                     */
 /* ================================================================== */
-const View17 = ({ sm, variation = 0 }) => {
+const View17 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['0.0425 BTC', '0.1500 BTC', '0.0080 BTC', '1.2300 BTC', '0.0012 BTC', '0.5000 BTC', '0.0250 BTC'];
   const usds = ['$1,247.25', '$4,402.50', '$234.80', '$36,104.10', '$35.22', '$14,675.00', '$733.75'];
   const confs = ['6', '3', '12', '1', '24', '8', '2'];
@@ -1108,7 +1108,7 @@ const View17 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-orange-500 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 5 }} className="text-white font-bold">₿</div>
-        <div style={{ fontSize: 4 }} className="text-white">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="text-white">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1123,7 +1123,7 @@ const View17 = ({ sm, variation = 0 }) => {
           <span className="w-2 h-2 rounded-full bg-green-400" />
           <span className="text-green-400" style={{ fontSize: 8 }}>Confirmed</span>
         </div>
-        <p className="font-bold text-orange-400" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold text-orange-400" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 8 }}>≈ {usds[v]} USD</p>
         <div className="mt-2" style={{ fontSize: 8 }}>
           <div className="flex justify-between py-[2px]">
@@ -1159,7 +1159,7 @@ const View17 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 18 –  Loan Payment                                            */
 /* ================================================================== */
-const View18 = ({ sm, variation = 0 }) => {
+const View18 = ({ sm, variation = 0, data = {} }) => {
   const emis = ['$1,245.67', '$876.30', '$2,100.00', '$543.21', '$1,890.45'];
   const principals = ['$892.41', '$612.05', '$1,560.00', '$398.15', '$1,402.33'];
   const interests = ['$353.26', '$264.25', '$540.00', '$145.06', '$488.12'];
@@ -1215,7 +1215,7 @@ const View18 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 19 –  Credit Card Statement                                   */
 /* ================================================================== */
-const View19 = ({ sm, variation = 0 }) => {
+const View19 = ({ sm, variation = 0, data = {} }) => {
   const totals = ['$3,247.89', '$1,560.45', '$5,890.12', '$876.33', '$2,134.67'];
   const mins = ['$97.44', '$46.81', '$176.70', '$26.29', '$64.04'];
   const v = variation % totals.length;
@@ -1223,7 +1223,7 @@ const View19 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-gray-900 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-gray-400">•••• 4821</div>
-        <div style={{ fontSize: 5 }} className="font-bold text-white">{totals[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold text-white">{data.amount ? (data.currency || "") + data.amount : totals[v]}</div>
       </div>
     );
   }
@@ -1241,7 +1241,7 @@ const View19 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <p className="text-gray-400" style={{ fontSize: 7 }}>Total Balance</p>
-          <p className="font-bold" style={{ fontSize: 16 }}>{totals[v]}</p>
+          <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : totals[v]}</p>
           <p className="text-red-500" style={{ fontSize: 7 }}>Min. due: {mins[v]} by Aug 15</p>
         </div>
         <p className="font-semibold mb-1" style={{ fontSize: 8 }}>Recent Transactions</p>
@@ -1269,7 +1269,7 @@ const View19 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 20 –  Ethereum Transaction                                    */
 /* ================================================================== */
-const View20 = ({ sm, variation = 0 }) => {
+const View20 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['2.5 ETH', '0.85 ETH', '10.0 ETH', '0.15 ETH', '1.2 ETH', '5.0 ETH', '0.42 ETH'];
   const usds = ['$4,625.00', '$1,572.50', '$18,500.00', '$277.50', '$2,220.00', '$9,250.00', '$777.00'];
   const gases = ['0.0042 ETH', '0.0031 ETH', '0.0058 ETH', '0.0019 ETH', '0.0037 ETH', '0.0063 ETH', '0.0025 ETH'];
@@ -1278,7 +1278,7 @@ const View20 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-purple-900 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 5 }} className="text-purple-300 font-bold">Ξ</div>
-        <div style={{ fontSize: 4 }} className="text-white">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="text-white">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1293,7 +1293,7 @@ const View20 = ({ sm, variation = 0 }) => {
           <span className="w-2 h-2 rounded-full bg-green-400" />
           <span className="text-green-400" style={{ fontSize: 8 }}>Success</span>
         </div>
-        <p className="font-bold text-purple-400" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold text-purple-400" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 8 }}>≈ {usds[v]} USD</p>
         <div className="mt-2" style={{ fontSize: 8 }}>
           <div className="flex justify-between py-[2px]">
@@ -1329,7 +1329,7 @@ const View20 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 21 –  MoneyGram Receipt                                       */
 /* ================================================================== */
-const View21 = ({ sm, variation = 0 }) => {
+const View21 = ({ sm, variation = 0, data = {} }) => {
   const refs = ['31847290', '42958301', '53069412', '64170523', '75281634'];
   const amts = ['$600.00', '$1,500.00', '$250.00', '$3,000.00', '$450.00'];
   const receivers = ['Maria Gonzalez', 'Ahmed Hassan', 'Li Wei', 'Olga Petrov', 'Kwame Asante'];
@@ -1339,7 +1339,7 @@ const View21 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-red-600 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 3 }} className="text-white font-bold">MoneyGram</div>
-        <div style={{ fontSize: 5 }} className="text-white font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="text-white font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1354,12 +1354,12 @@ const View21 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <CheckCircle size={24} color="#dc2626" />
-          <p className="font-bold mt-1" style={{ fontSize: 14 }}>{amts[v]}</p>
+          <p className="font-bold mt-1" style={{ fontSize: 14 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           <p className="text-gray-400" style={{ fontSize: 7 }}>Transfer Sent</p>
         </div>
         <div className="bg-red-50 border border-red-200 rounded-lg p-2 mb-2 text-center">
           <p className="text-gray-500" style={{ fontSize: 7 }}>Reference Number</p>
-          <p className="font-mono font-bold text-red-700" style={{ fontSize: 11 }}>{refs[v]}</p>
+          <p className="font-mono font-bold text-red-700" style={{ fontSize: 11 }}>{data.refNo || refs[v]}</p>
         </div>
         <Row label="Receiver" value={receivers[v]} />
         <Divider />
@@ -1378,7 +1378,7 @@ const View21 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 22 –  Check Deposit                                           */
 /* ================================================================== */
-const View22 = ({ sm, variation = 0 }) => {
+const View22 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['$2,450.00', '$875.50', '$5,000.00', '$340.00', '$1,200.00'];
   const froms = ['ABC Corporation', 'State Farm', 'US Treasury', 'John Smith', 'XYZ Holdings'];
   const v = variation % amts.length;
@@ -1386,7 +1386,7 @@ const View22 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-gray-400">Check</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1401,7 +1401,7 @@ const View22 = ({ sm, variation = 0 }) => {
           <CheckCircle size={16} color="#1d4ed8" />
           <span className="text-blue-700 font-semibold" style={{ fontSize: 9 }}>Deposit Received</span>
         </div>
-        <p className="font-bold" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400 mb-2" style={{ fontSize: 7 }}>Check from {froms[v]}</p>
         <div className="bg-gray-100 rounded-lg h-12 flex items-center justify-center mb-2">
           <span className="text-gray-400" style={{ fontSize: 8 }}>📄 Check Image</span>
@@ -1421,7 +1421,7 @@ const View22 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 23 –  Stock Trade                                             */
 /* ================================================================== */
-const View23 = ({ sm, variation = 0 }) => {
+const View23 = ({ sm, variation = 0, data = {} }) => {
   const actions = ['Buy', 'Sell', 'Buy', 'Sell', 'Buy', 'Buy', 'Sell'];
   const tickers = ['AAPL', 'TSLA', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META'];
   const shares = ['10', '5', '25', '3', '15', '8', '20'];
@@ -1433,7 +1433,7 @@ const View23 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-black flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 5 }} className="text-green-400 font-bold">{tickers[v]}</div>
-        <div style={{ fontSize: 4 }} className="text-white">{totals[v]}</div>
+        <div style={{ fontSize: 4 }} className="text-white">{data.amount ? (data.currency || "") + data.amount : totals[v]}</div>
       </div>
     );
   }
@@ -1451,7 +1451,7 @@ const View23 = ({ sm, variation = 0 }) => {
             <p className={`${colors[v]} font-semibold`} style={{ fontSize: 8 }}>{actions[v]} Order</p>
           </div>
         </div>
-        <p className="font-bold" style={{ fontSize: 18 }}>{totals[v]}</p>
+        <p className="font-bold" style={{ fontSize: 18 }}>{data.amount ? (data.currency || "") + data.amount : totals[v]}</p>
         <p className="text-gray-400" style={{ fontSize: 7 }}>Aug 01, 2023 at 10:32 AM ET</p>
         <div className="mt-3" style={{ fontSize: 8 }}>
           <div className="flex justify-between py-[2px]">
@@ -1482,7 +1482,7 @@ const View23 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 24 –  Insurance Premium                                       */
 /* ================================================================== */
-const View24 = ({ sm, variation = 0 }) => {
+const View24 = ({ sm, variation = 0, data = {} }) => {
   const policies = ['POL-HM-2023-4821', 'POL-AU-2023-7733', 'POL-LF-2023-1002', 'POL-HE-2023-9156', 'POL-RN-2023-3344'];
   const types = ['Homeowners', 'Auto', 'Life', 'Health', 'Renters'];
   const totals = ['$1,450.00', '$890.00', '$245.00', '$520.00', '$165.00'];
@@ -1492,7 +1492,7 @@ const View24 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }}>🛡️</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{totals[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : totals[v]}</div>
         <div style={{ fontSize: 3 }} className="text-gray-400">{types[v]}</div>
       </div>
     );
@@ -1509,7 +1509,7 @@ const View24 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <p className="text-gray-400" style={{ fontSize: 7 }}>Premium Paid</p>
-          <p className="font-bold" style={{ fontSize: 16 }}>{totals[v]}</p>
+          <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : totals[v]}</p>
           <span className="px-2 py-[1px] bg-green-100 text-green-700 rounded-full" style={{ fontSize: 7 }}>✓ Active</span>
         </div>
         <Row label="Policy #" value={policies[v]} />
@@ -1531,7 +1531,7 @@ const View24 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 25 –  Utility Bill Payment                                    */
 /* ================================================================== */
-const View25 = ({ sm, variation = 0 }) => {
+const View25 = ({ sm, variation = 0, data = {} }) => {
   const utils = ['Electric', 'Gas', 'Water', 'Internet', 'Phone'];
   const companies = ['ConEdison', 'National Grid', 'City Water Co.', 'Spectrum', 'Verizon'];
   const amts = ['$142.67', '$78.30', '$45.12', '$89.99', '$95.00'];
@@ -1541,7 +1541,7 @@ const View25 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-gray-500">{utils[v]}</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1556,7 +1556,7 @@ const View25 = ({ sm, variation = 0 }) => {
           <CheckCircle size={16} color="#15803d" />
           <span className="text-green-700 font-semibold" style={{ fontSize: 9 }}>Payment Received</span>
         </div>
-        <p className="font-bold" style={{ fontSize: 16 }}>{amts[v]}</p>
+        <p className="font-bold" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
         <p className="text-gray-400 mb-2" style={{ fontSize: 7 }}>{utils[v]} Bill - Aug 2023</p>
         <Row label="Account #" value={accts[v]} />
         <Divider />
@@ -1577,7 +1577,7 @@ const View25 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 26 –  Rent Payment                                            */
 /* ================================================================== */
-const View26 = ({ sm, variation = 0 }) => {
+const View26 = ({ sm, variation = 0, data = {} }) => {
   const addresses = ['142 Oak St, Apt 3B', '89 Elm Ave, Unit 12', '250 Main St #5', '17 Park Rd, Suite 8', '63 River Dr, Apt 1A'];
   const landlords = ['Maple Properties LLC', 'Greenfield Mgmt', 'Urban Living Co.', 'Skyline Realty', 'Harbor Estates'];
   const amts = ['$1,850.00', '$2,100.00', '$1,400.00', '$2,750.00', '$1,200.00'];
@@ -1587,7 +1587,7 @@ const View26 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 5 }}>🏠</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
         <div style={{ fontSize: 3 }} className="text-gray-400">Rent</div>
       </div>
     );
@@ -1601,14 +1601,14 @@ const View26 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <CheckCircle size={24} color="#4338ca" />
-          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{amts[v]}</p>
+          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           <p className="text-gray-400" style={{ fontSize: 7 }}>Rent for {months[v]}</p>
         </div>
         <Row label="Property" value={addresses[v]} />
         <Divider />
         <Row label="Landlord" value={landlords[v]} />
         <Divider />
-        <Row label="Rent" value={amts[v]} />
+        <Row label="Rent" value={data.amount ? (data.currency || "") + data.amount : amts[v]} />
         <Divider />
         <Row label="Late Fee" value="$0.00" />
         <Divider />
@@ -1623,7 +1623,7 @@ const View26 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 27 –  HK FPS Transfer (Hong Kong)                             */
 /* ================================================================== */
-const View27 = ({ sm, variation = 0 }) => {
+const View27 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['HK$5,280.00', 'HK$12,000.00', 'HK$850.00', 'HK$3,600.00', 'HK$28,500.00'];
   const names = ['陳大文', '李美玲', '黃偉明', '張小芳', '王家輝'];
   const banks = ['HSBC', 'Hang Seng', 'Bank of China (HK)', 'Standard Chartered', 'DBS'];
@@ -1633,7 +1633,7 @@ const View27 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-red-600 font-bold">FPS</div>
-        <div style={{ fontSize: 4 }} className="font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 4 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
         <div style={{ fontSize: 3 }} className="text-gray-400">轉數快</div>
       </div>
     );
@@ -1650,15 +1650,15 @@ const View27 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <CheckCircle size={24} color="#dc2626" />
-          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{amts[v]}</p>
+          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           <p className="text-green-600 font-medium" style={{ fontSize: 8 }}>已成功入賬至收款人賬戶</p>
         </div>
         <p className="font-semibold mb-1" style={{ fontSize: 9 }}>交易詳情</p>
-        <Row label="收款人" value={names[v]} bold />
+        <Row label="收款人" value={data.to || names[v]} bold />
         <Divider />
         <Row label="收款銀行" value={banks[v]} />
         <Divider />
-        <Row label="Reference" value={refs[v]} />
+        <Row label="Reference" value={data.refNo || refs[v]} />
         <Divider />
         <Row label="Date" value="Aug 01, 2023" />
         <Divider />
@@ -1673,7 +1673,7 @@ const View27 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 28 –  China UnionPay / Alipay style                           */
 /* ================================================================== */
-const View28 = ({ sm, variation = 0 }) => {
+const View28 = ({ sm, variation = 0, data = {} }) => {
   const amts = ['¥2,580.00', '¥680.00', '¥15,900.00', '¥320.50', '¥8,800.00'];
   const merchants = ['淘寶網', '美團外賣', '京東商城', '拼多多', '滴滴出行'];
   const orders = ['2023080148291034', '2023080259302145', '2023080360413256', '2023080471524367', '2023080582635478'];
@@ -1682,7 +1682,7 @@ const View28 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-blue-600 flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 3 }} className="text-white/80">銀聯</div>
-        <div style={{ fontSize: 5 }} className="text-white font-bold">{amts[v]}</div>
+        <div style={{ fontSize: 5 }} className="text-white font-bold">{data.amount ? (data.currency || "") + data.amount : amts[v]}</div>
       </div>
     );
   }
@@ -1697,7 +1697,7 @@ const View28 = ({ sm, variation = 0 }) => {
       <div className="flex-1 px-3 pt-2 overflow-hidden">
         <div className="text-center mb-2">
           <CheckCircle size={24} color="#1d4ed8" />
-          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{amts[v]}</p>
+          <p className="font-bold mt-1" style={{ fontSize: 16 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           <p className="text-green-600 font-medium" style={{ fontSize: 8 }}>支付成功</p>
         </div>
         <Row label="商戶" value={merchants[v]} bold />
@@ -1721,7 +1721,7 @@ const View28 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 29 –  Subscription Invoice                                    */
 /* ================================================================== */
-const View29 = ({ sm, variation = 0 }) => {
+const View29 = ({ sm, variation = 0, data = {} }) => {
   const services = ['Notion Pro', 'Figma Team', 'Slack Business+', 'GitHub Enterprise', 'Vercel Pro', 'Linear', 'Supabase Pro'];
   const plans = ['Pro Plan', 'Professional', 'Business+', 'Enterprise', 'Pro', 'Standard', 'Pro'];
   const amts = ['$10.00/mo', '$15.00/mo', '$12.50/mo', '$21.00/mo', '$20.00/mo', '$8.00/mo', '$25.00/mo'];
@@ -1732,7 +1732,7 @@ const View29 = ({ sm, variation = 0 }) => {
     return (
       <div className="bg-white flex-1 flex flex-col items-center justify-center p-1">
         <div style={{ fontSize: 4 }} className="text-gray-500">{services[v]}</div>
-        <div style={{ fontSize: 5 }} className="font-bold">{totals[v]}</div>
+        <div style={{ fontSize: 5 }} className="font-bold">{data.amount ? (data.currency || "") + data.amount : totals[v]}</div>
       </div>
     );
   }
@@ -1746,7 +1746,7 @@ const View29 = ({ sm, variation = 0 }) => {
         <div className="flex items-center justify-between mb-2">
           <div>
             <p className="font-bold" style={{ fontSize: 12 }}>{plans[v]}</p>
-            <p className="text-gray-400" style={{ fontSize: 7 }}>{amts[v]}</p>
+            <p className="text-gray-400" style={{ fontSize: 7 }}>{data.amount ? (data.currency || "") + data.amount : amts[v]}</p>
           </div>
           <span className="px-2 py-[1px] bg-green-100 text-green-700 rounded-full" style={{ fontSize: 7 }}>Active</span>
         </div>
@@ -1755,13 +1755,13 @@ const View29 = ({ sm, variation = 0 }) => {
             <span>Description</span><span>Amount</span>
           </div>
           <div className="px-2 py-1 flex justify-between border-t">
-            <span>{plans[v]} - Monthly</span><span>{totals[v]}</span>
+            <span>{plans[v]} - Monthly</span><span>{data.amount ? (data.currency || "") + data.amount : totals[v]}</span>
           </div>
           <div className="px-2 py-1 flex justify-between border-t">
             <span>Tax</span><span>$0.00</span>
           </div>
           <div className="px-2 py-1 flex justify-between border-t bg-gray-50 font-bold">
-            <span>Total</span><span>{totals[v]}</span>
+            <span>Total</span><span>{data.amount ? (data.currency || "") + data.amount : totals[v]}</span>
           </div>
         </div>
         <Row label="Billing Cycle" value="Monthly" />
@@ -1779,7 +1779,7 @@ const View29 = ({ sm, variation = 0 }) => {
 /* ================================================================== */
 /*  VIEW 30 –  Currency Exchange                                       */
 /* ================================================================== */
-const View30 = ({ sm, variation = 0 }) => {
+const View30 = ({ sm, variation = 0, data = {} }) => {
   const froms = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'HKD', 'SGD'];
   const tos = ['EUR', 'JPY', 'USD', 'GBP', 'USD', 'CNY', 'MYR'];
   const rates = ['1 USD = 0.9215 EUR', '1 EUR = 157.42 JPY', '1 GBP = 1.2845 USD', '1 CAD = 0.5876 GBP', '1 AUD = 0.6534 USD', '1 HKD = 0.9178 CNY', '1 SGD = 3.4200 MYR'];
@@ -1851,7 +1851,7 @@ const VIEWS = {
 const SIZES = {
   sm: { w: 60,  h: 120, round: 8,  bezel: 2 },
   md: { w: 140, h: 280, round: 14, bezel: 4 },
-  lg: { w: 280, h: 560, round: 20, bezel: 6 },
+  lg: { w: 300, h: 640, round: 28, bezel: 8 },
 };
 
 /* ================================================================== */
