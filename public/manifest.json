@@ -1,0 +1,17 @@
+{
+  "name": "Billing System",
+  "short_name": "Billing",
+  "description": "Enterprise SaaS Billing & Receipt Management",
+  "start_url": "/login",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -72,32 +72,32 @@ export default function Settings() {
 
   if (isLoading) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-slate-950 text-white">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500/20 border-t-emerald-500"></div>
+      <div className="h-full w-full flex items-center justify-center bg-[#FAF7F2]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#C4973B]/20 border-t-[#C4973B]"></div>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 bg-slate-950/20 no-scrollbar">
+    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 no-scrollbar" style={{ background: '#FAF7F2' }}>
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white md:text-3xl font-outfit">SaaS Settings</h1>
-        <p className="text-slate-400 text-sm mt-1">Configure your default SaaS receipt generation attributes.</p>
+        <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl font-outfit" style={{ color: '#1A1714' }}>SaaS Settings</h1>
+        <p className="text-sm mt-1" style={{ color: '#9C9590' }}>Configure your default SaaS receipt generation attributes.</p>
       </div>
 
       {saveStatus && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold py-3.5 px-6 rounded-2xl">
+        <div className="text-xs font-bold py-3.5 px-6 rounded-2xl" style={{ background: 'rgba(58,138,92,0.1)', border: '1px solid rgba(58,138,92,0.2)', color: '#3A8A5C' }}>
           {saveStatus}
         </div>
       )}
 
       {/* Form Card */}
-      <div className="glass-card rounded-2xl p-6 max-w-2xl">
+      <div className="rounded-2xl p-6 max-w-2xl" style={{ background: 'white', border: '1px solid #E8E0D6', boxShadow: '0 4px 16px rgba(26,23,20,0.04)' }}>
         <form onSubmit={handleSave} className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: '#C4973B' }}>
                 <Building className="h-3 w-3" /> Company Name
               </label>
               <input
@@ -105,18 +105,31 @@ export default function Settings() {
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 required
-                className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50"
+                className="rounded-xl px-4 py-3 text-sm outline-none transition duration-200"
+                style={{ background: '#FAF7F2', border: '1px solid #E8E0D6', color: '#1A1714' }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: '#C4973B' }}>
                 <Globe className="h-3 w-3" /> Default Currency
               </label>
               <select
                 value={defaultCurrency}
                 onChange={(e) => setDefaultCurrency(e.target.value)}
-                className="rounded-xl border border-white/5 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50 cursor-pointer"
+                className="rounded-xl px-4 py-3 text-sm outline-none cursor-pointer appearance-none pr-8 transition duration-200"
+                style={{ 
+                  background: '#FAF7F2', 
+                  border: '1px solid #E8E0D6', 
+                  color: '#1A1714',
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239C9590' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, 
+                  backgroundRepeat: 'no-repeat', 
+                  backgroundPosition: 'right 12px center'
+                }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
               >
                 <option value="USD">USD ($)</option>
                 <option value="PKR">PKR (Rs)</option>
@@ -129,18 +142,21 @@ export default function Settings() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Receipt ID Prefix</label>
+              <label className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#C4973B' }}>Receipt ID Prefix</label>
               <input
                 type="text"
                 value={receiptPrefix}
                 onChange={(e) => setReceiptPrefix(e.target.value)}
                 required
-                className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50"
+                className="rounded-xl px-4 py-3 text-sm outline-none transition duration-200"
+                style={{ background: '#FAF7F2', border: '1px solid #E8E0D6', color: '#1A1714' }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color: '#C4973B' }}>
                 <Percent className="h-3 w-3" /> Standard Tax Rate (%)
               </label>
               <input
@@ -150,39 +166,51 @@ export default function Settings() {
                 min="0"
                 max="100"
                 step="0.1"
-                className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50"
+                className="rounded-xl px-4 py-3 text-sm outline-none transition duration-200"
+                style={{ background: '#FAF7F2', border: '1px solid #E8E0D6', color: '#1A1714' }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Receipt Watermark Text</label>
+            <label className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#C4973B' }}>Receipt Watermark Text</label>
             <input
               type="text"
               value={watermark}
               onChange={(e) => setWatermark(e.target.value)}
-              className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50"
+              className="rounded-xl px-4 py-3 text-sm outline-none transition duration-200"
+              style={{ background: '#FAF7F2', border: '1px solid #E8E0D6', color: '#1A1714' }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Footer Disclaimer</label>
+            <label className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#C4973B' }}>Footer Disclaimer</label>
             <textarea
               value={footer}
               onChange={(e) => setFooter(e.target.value)}
               rows="3"
-              className="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/50 resize-none"
+              className="rounded-xl px-4 py-3 text-sm outline-none resize-none transition duration-200"
+              style={{ background: '#FAF7F2', border: '1px solid #E8E0D6', color: '#1A1714' }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = '#C4973B'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(196,151,59,0.08)'; }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = '#E8E0D6'; e.currentTarget.style.boxShadow = 'none'; }}
             />
           </div>
 
-          <div className="flex items-center gap-3 p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-xs text-amber-400">
+          <div className="flex items-center gap-3 p-4 rounded-xl text-xs" style={{ background: 'rgba(196,151,59,0.08)', border: '1px solid rgba(196,151,59,0.15)', color: '#A67C30' }}>
             <ShieldAlert className="h-4.5 w-4.5 flex-shrink-0" />
             <span>Changing the Receipt Prefix will only affect newly generated receipts. Existing records in database will preserve original numbering.</span>
           </div>
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3.5 text-xs font-bold text-slate-950 transition duration-200 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white transition-all duration-300 cursor-pointer"
+            style={{ background: 'linear-gradient(135deg, #C4973B, #D4A94E)', boxShadow: '0 4px 16px rgba(196,151,59,0.2)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 6px 24px rgba(196,151,59,0.3)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 4px 16px rgba(196,151,59,0.2)'; e.currentTarget.style.transform = 'translateY(0)'; }}
           >
             <Save className="h-4 w-4" /> Save System Config
           </button>

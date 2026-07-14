@@ -11,7 +11,6 @@ import {
   LogOut, 
   Menu, 
   X, 
-  User,
   PlusCircle
 } from 'lucide-react';
 
@@ -22,7 +21,6 @@ export default function DashboardLayout({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    // Check if user is logged in
     const storedUser = localStorage.getItem('user');
     if (!storedUser) {
       router.push('/login');
@@ -46,22 +44,25 @@ export default function DashboardLayout({ children }) {
 
   if (!user) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-slate-950 text-white">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500/20 border-t-emerald-500"></div>
+      <div className="h-screen w-screen flex items-center justify-center bg-[#FAF7F2]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#C4973B]/20 border-t-[#C4973B]"></div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-screen bg-[#070b13] text-slate-100 overflow-hidden font-sans">
+    <div className="flex h-screen w-screen bg-[#FAF7F2] text-[#1A1714] overflow-hidden font-sans">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 flex-col bg-slate-950/80 border-r border-white/5 backdrop-blur-xl">
+      <aside className="hidden md:flex w-64 flex-col border-r backdrop-blur-xl z-20" style={{ background: '#1A1714', borderColor: '#2A241E' }}>
         {/* Sidebar Header */}
-        <div className="h-16 flex items-center gap-3 px-6 border-b border-white/5">
-          <svg viewBox="0 0 20.9 12.4" className="h-6 w-6 fill-emerald-500 drop-shadow-[0_0_8px_rgba(16,185,129,0.4)]">
-            <path d="M18.9,1.6h-8.3C12.9-0.5,16.5-0.5,18.9,1.6z M18.9,10.8h-8.3C12.9,12.9,16.5,12.9,18.9,10.8z M12.3,7.1 c0-0.3,0.1-0.6,0.1-0.9c0-0.3,0-0.6-0.1-1l8.6,0c-0.1-0.6-0.3-1.2-0.5-1.7h-8.6C10.8,1.4,8.6,0,6.2,0C2.8,0,0,2.8,0,6.2 s2.8,6.2,6.2,6.2c2.5,0,4.6-1.4,5.6-3.5h8.6c0.3-0.6,0.5-1.2,0.5-1.8H12.3z"></path>
-          </svg>
-          <span className="font-extrabold tracking-wider bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">BILLING SYSTEM</span>
+        <div className="h-16 flex items-center gap-3 px-6 border-b" style={{ borderColor: '#2A241E' }}>
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #C4973B, #D4A94E)' }}>
+            <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-white">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <span className="font-extrabold tracking-wider font-outfit" style={{ color: '#E8E0D6' }}>BILLING</span>
         </div>
 
         {/* Sidebar Navigation */}
@@ -73,13 +74,16 @@ export default function DashboardLayout({ children }) {
               <li key={item.name}>
                 <Link
                   href={item.path}
-                  className={`flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl transition duration-200 ${
-                    isActive 
-                      ? 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 border-l-[3px] border-emerald-500 text-white' 
-                      : 'text-slate-400 hover:bg-white/[0.03] hover:text-white'
-                  }`}
+                  className="flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl transition duration-200"
+                  style={{
+                    background: isActive ? 'rgba(196,151,59,0.12)' : 'transparent',
+                    borderLeft: isActive ? '3px solid #C4973B' : '3px solid transparent',
+                    color: isActive ? '#FFFFFF' : '#8A8478',
+                  }}
+                  onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#E8E0D6'; }}
+                  onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#8A8478'; }}
                 >
-                  <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-emerald-400' : ''}`} />
+                  <Icon className="h-4.5 w-4.5" style={{ color: isActive ? '#C4973B' : 'currentColor' }} />
                   {item.name}
                 </Link>
               </li>
@@ -88,19 +92,22 @@ export default function DashboardLayout({ children }) {
         </nav>
 
         {/* Sidebar Footer / User Profile */}
-        <div className="p-4 border-t border-white/5 bg-black/10">
+        <div className="p-4 border-t" style={{ borderColor: '#2A241E', background: 'rgba(0,0,0,0.1)' }}>
           <div className="flex items-center gap-3 mb-4">
-            <div className="h-9 w-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-sm font-black text-emerald-400">
+            <div className="h-9 w-9 rounded-xl flex items-center justify-center text-sm font-black" style={{ background: 'rgba(196,151,59,0.1)', border: '1px solid rgba(196,151,59,0.25)', color: '#C4973B' }}>
               {user.fullName ? user.fullName[0].toUpperCase() : 'U'}
             </div>
             <div className="overflow-hidden">
-              <h4 className="text-xs font-bold text-slate-200 truncate">{user.fullName}</h4>
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{user.role}</p>
+              <h4 className="text-xs font-bold truncate" style={{ color: '#E8E0D6' }}>{user.fullName}</h4>
+              <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#8A8478' }}>{user.role}</p>
             </div>
           </div>
           <button 
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 py-2.5 text-xs font-bold text-rose-400 hover:text-rose-300 transition duration-200 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition duration-200 cursor-pointer"
+            style={{ border: '1px solid rgba(199,80,80,0.2)', background: 'rgba(199,80,80,0.05)', color: '#C75050' }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(199,80,80,0.1)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(199,80,80,0.05)'; }}
           >
             <LogOut className="h-3.5 w-3.5" />
             Logout
@@ -110,16 +117,20 @@ export default function DashboardLayout({ children }) {
 
       {/* Mobile Header */}
       <div className="flex md:hidden flex-col w-full h-screen overflow-hidden">
-        <header className="h-16 flex items-center justify-between px-6 bg-slate-950 border-b border-white/5 z-20">
+        <header className="h-16 flex items-center justify-between px-6 border-b z-20" style={{ background: '#1A1714', borderColor: '#2A241E' }}>
           <div className="flex items-center gap-3">
-            <svg viewBox="0 0 20.9 12.4" className="h-6 w-6 fill-emerald-500">
-              <path d="M18.9,1.6h-8.3C12.9-0.5,16.5-0.5,18.9,1.6z M18.9,10.8h-8.3C12.9,12.9,16.5,12.9,18.9,10.8z M12.3,7.1 c0-0.3,0.1-0.6,0.1-0.9c0-0.3,0 0-0.1-1l8.6,0c-0.1-0.6-0.3-1.2-0.5-1.7h-8.6C10.8,1.4,8.6,0,6.2,0C2.8,0,0,2.8,0,6.2 s2.8,6.2,6.2,6.2c2.5,0,4.6-1.4,5.6-3.5h8.6c0.3-0.6,0.5-1.2,0.5-1.8H12.3z"></path>
-            </svg>
-            <span className="font-extrabold tracking-wider text-sm">BILLING SYSTEM</span>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #C4973B, #D4A94E)' }}>
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-white">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <span className="font-extrabold tracking-wider text-sm font-outfit" style={{ color: '#E8E0D6' }}>BILLING</span>
           </div>
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="h-10 w-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white cursor-pointer"
+            className="h-10 w-10 flex items-center justify-center rounded-xl cursor-pointer"
+            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }}
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -127,7 +138,7 @@ export default function DashboardLayout({ children }) {
 
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="absolute inset-0 top-16 bg-slate-950 z-10 flex flex-col p-6 space-y-4">
+          <div className="absolute inset-0 top-16 z-10 flex flex-col p-6 space-y-4" style={{ background: '#1A1714' }}>
             <nav className="flex-1 space-y-2 list-none">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -137,11 +148,12 @@ export default function DashboardLayout({ children }) {
                     <Link
                       href={item.path}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl transition ${
-                        isActive 
-                          ? 'bg-emerald-500/10 text-emerald-400 border-l-[3px] border-emerald-500' 
-                          : 'text-slate-400 hover:bg-white/[0.03] hover:text-white'
-                      }`}
+                      className="flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl transition"
+                      style={{
+                        background: isActive ? 'rgba(196,151,59,0.1)' : 'transparent',
+                        borderLeft: isActive ? '3px solid #C4973B' : '3px solid transparent',
+                        color: isActive ? '#C4973B' : '#8A8478',
+                      }}
                     >
                       <Icon className="h-4.5 w-4.5" />
                       {item.name}
@@ -150,19 +162,20 @@ export default function DashboardLayout({ children }) {
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-white/5 flex flex-col gap-4">
+            <div className="p-4 border-t flex flex-col gap-4" style={{ borderColor: '#2A241E' }}>
               <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-sm font-black text-emerald-400">
+                <div className="h-9 w-9 rounded-xl flex items-center justify-center text-sm font-black" style={{ background: 'rgba(196,151,59,0.1)', border: '1px solid rgba(196,151,59,0.25)', color: '#C4973B' }}>
                   {user.fullName ? user.fullName[0].toUpperCase() : 'U'}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-200">{user.fullName}</h4>
-                  <p className="text-[10px] font-bold text-slate-500 uppercase">{user.role}</p>
+                  <h4 className="text-xs font-bold" style={{ color: '#E8E0D6' }}>{user.fullName}</h4>
+                  <p className="text-[10px] font-bold uppercase" style={{ color: '#8A8478' }}>{user.role}</p>
                 </div>
               </div>
               <button 
                 onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-rose-500/20 bg-rose-500/5 py-3 text-sm font-bold text-rose-400 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold cursor-pointer"
+                style={{ border: '1px solid rgba(199,80,80,0.2)', background: 'rgba(199,80,80,0.05)', color: '#C75050' }}
               >
                 <LogOut className="h-4 w-4" />
                 Logout
@@ -172,13 +185,13 @@ export default function DashboardLayout({ children }) {
         )}
 
         {/* Mobile Content wrapper */}
-        <main className="flex-1 overflow-y-auto bg-transparent">
+        <main className="flex-1 overflow-y-auto bg-transparent relative z-0">
           {children}
         </main>
       </div>
 
       {/* Desktop Content wrapper */}
-      <main className="hidden md:flex flex-1 flex-col overflow-hidden bg-transparent">
+      <main className="hidden md:flex flex-1 flex-col overflow-hidden bg-transparent relative z-0">
         {children}
       </main>
     </div>
