@@ -1,0 +1,3 @@
+@echo off
+echo Starting Next.js SaaS Billing System on http://localhost:8000...
+npx next dev -p 8000
